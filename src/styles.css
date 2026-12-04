@@ -1,0 +1,45 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #f1f7ff;
+  background: #0e1729;
+  color-scheme: dark;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 75% 0%, #22486b, transparent 58%);
+}
+main { width: min(680px, calc(100% - 32px)); margin: auto; padding: 44px 0 28px; }
+h1 { margin: 0; font-size: clamp(2.3rem, 6vw, 3.3rem); letter-spacing: -.06em; }
+header p, .location, dt, .observed, footer { color: #b5c9df; }
+header p { margin: 6px 0 28px; }
+label { display: block; margin-bottom: 8px; font-weight: 650; }
+.search { display: flex; gap: 10px; }
+input, button { font: inherit; border-radius: 10px; padding: 12px 14px; }
+input { min-width: 0; flex: 1; color: inherit; background: #131f33; border: 1px solid #56718c; }
+button { cursor: pointer; border: 0; background: #a6e0ff; color: #102841; font-weight: 750; }
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid #a6e0ff; outline-offset: 3px; }
+.weather, .status { margin-top: 22px; border: 1px solid #385572; border-radius: 20px; background: #14243a; overflow: hidden; }
+.overview { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; background: linear-gradient(125deg, #1b3654, #214d6f); }
+h2 { margin: 0; font-size: 1.65rem; }
+.location { margin: 4px 0 0; }
+.temperature { margin: 12px 0 0; font-size: 4.4rem; letter-spacing: -.08em; line-height: 1; font-weight: 750; }
+.temperature span { font-size: 1.8rem; letter-spacing: -.04em; margin-left: 5px; vertical-align: top; color: #b4e4ff; }
+.description { margin: 8px 0 0; font-weight: 700; }
+.icon { font-size: clamp(2.8rem, 10vw, 5.3rem); }
+.details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 16px; }
+.details div { background: #1b3049; border-radius: 12px; padding: 12px; }
+dt { font-size: .83rem; }
+dd { margin: 5px 0 0; font-weight: 700; }
+.observed { margin: 0 16px 16px; font-size: .8rem; }
+.status { padding: 16px; }
+.error { color: #ffd8cf; }
+footer { margin-top: 16px; font-size: .85rem; }
+a { color: #a6e0ff; }
+@media (max-width: 480px) {
+  main { padding-top: 28px; }
+  .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

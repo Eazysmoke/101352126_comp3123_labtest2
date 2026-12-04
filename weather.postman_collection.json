@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "City Weather",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Toronto current weather",
+      "request": {
+        "method": "GET",
+        "url": "https://wttr.in/Toronto?format=j1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Includes current weather for Toronto\", function () {",
+              "  const weatherResponse = pm.response.json();",
+              "  pm.expect(weatherResponse.current_condition[0].temp_C).to.be.a(\"string\");",
+              "  pm.expect(weatherResponse.nearest_area[0].areaName[0].value).to.eql(\"Toronto\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "London current weather",
+      "request": {
+        "method": "GET",
+        "url": "https://wttr.in/London?format=j1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Includes current weather for London\", function () {",
+              "  const weatherResponse = pm.response.json();",
+              "  pm.expect(weatherResponse.current_condition[0].temp_C).to.be.a(\"string\");",
+              "  pm.expect(weatherResponse.nearest_area[0].region[0].value).to.include(\"London\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
